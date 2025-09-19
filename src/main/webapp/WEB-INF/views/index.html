@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tờ khai y tế</title>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<h2 class="mb-3 text-center">TỜ KHAI Y TẾ</h2>
+
+<form th:action="@{/health/form}" th:object="${form}" method="post" class="card p-4 shadow">
+
+    <!-- Họ tên -->
+    <div class="mb-3">
+        <label class="form-label">Họ tên *</label>
+        <input type="text" class="form-control" th:field="*{fullName}">
+        <div class="text-danger" th:errors="*{fullName}"></div>
+    </div>
+
+    <!-- Năm sinh + Giới tính + Quốc tịch -->
+    <div class="row mb-3">
+        <div class="col">
+            <label class="form-label">Năm sinh *</label>
+            <input type="number" class="form-control" th:field="*{yearOfBirth}">
+            <div class="text-danger" th:errors="*{yearOfBirth}"></div>
+        </div>
+        <div class="col">
+            <label class="form-label">Giới tính *</label>
+            <select class="form-select" th:field="*{gender}">
+                <option value="">--Chọn--</option>
+                <option value="">Nam</option>
+                <option value="">Nữ</option>
+                <option value="">Khác</option>
+            </select>
+            <div class="text-danger" th:errors="*{gender}"></div>
+        </div>
+        <div class="col">
+            <label class="form-label">Quốc tịch *</label>
+            <input type="text" class="form-control" th:field="*{nationality}">
+            <div class="text-danger" th:errors="*{nationality}"></div>
+        </div>
+    </div>
+
+    <!-- CMND -->
+    <div class="mb-3">
+        <label class="form-label">Số CMND/Hộ chiếu *</label>
+        <input type="text" class="form-control" th:field="*{idNumber}">
+        <div class="text-danger" th:errors="*{idNumber}"></div>
+    </div>
+
+    <!-- Địa chỉ liên lạc -->
+    <h5>Địa chỉ liên lạc</h5>
+    <div class="row mb-3">
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Tỉnh/Thành phố" th:field="*{province}">
+            <div class="text-danger" th:errors="*{province}"></div>
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Quận/Huyện" th:field="*{district}">
+            <div class="text-danger" th:errors="*{district}"></div>
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Phường/Xã" th:field="*{ward}">
+            <div class="text-danger" th:errors="*{ward}"></div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" class="form-control" placeholder="Số nhà, địa chỉ" th:field="*{address}">
+    </div>
+
+    <div class="row mb-3">
+        <div class="col">
+            <input type="text" class="form-control" placeholder="Điện thoại" th:field="*{phone}">
+        </div>
+        <div class="col">
+            <input type="email" class="form-control" placeholder="Email" th:field="*{email}">
+            <div class="text-danger" th:errors="*{email}"></div>
+        </div>
+    </div>
+
+    <!-- Triệu chứng -->
+    <h5>Trong 14 ngày qua, bạn có triệu chứng nào?</h5>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" th:value="Sốt" th:field="*{symptoms}">
+        <label class="form-check-label">Sốt</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" th:value="Ho" th:field="*{symptoms}">
+        <label class="form-check-label">Ho</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" th:value="Khotho" th:field="*{symptoms}">
+        <label class="form-check-label">Khó thở</label>
+    </div>
+
+    <!-- Lịch sử phơi nhiễm -->
+    <h5 class="mt-3">Trong 14 ngày qua, bạn có tiếp xúc?</h5>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" th:value="Tiếp xúc người bệnh" th:field="*{exposures}">
+        <label class="form-check-label">Tiếp xúc người bệnh</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" th:value="Đi từ vùng dịch" th:field="*{exposures}">
+        <label class="form-check-label">Đi từ vùng dịch</label>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Gửi tờ khai</button>
+</form>
+</body>
+</html>
